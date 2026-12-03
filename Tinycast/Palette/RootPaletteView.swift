@@ -796,15 +796,10 @@ struct RootPaletteView: View {
             // Every sub-screen leaves the same way, so the slot reads the same on all of them.
             if vm.mode != .launcher {
                 HeaderBackButton(help: backHelp, action: goBack)
-            } else {
-                // aldo fork: no magnifying glass in the search bar; keep the
-                // slot and the drag handle (the icon doubled as one).
-                Color.clear
-                    .frame(width: metrics.size.headerIconSlot)
-                    .windowDraggable(settings.paletteDraggable, onBegan: beginDrag, onEnded: endDrag)
             }
-            // slot + xl equals a row's icon + lg, so the query starts where the row titles do.
-            headerGutter(width: metrics.spacing.xl)
+            // aldo fork: the launcher's icon slot (and its gutter) is gone, so
+            // the caret starts near the left edge. The field is still a drag
+            // handle when empty.
             // One structural position: a field inside a branch loses first responder when it flips.
             headerField
                 .simultaneousGesture(TapGesture().onEnded { resetCompactSelection() })
