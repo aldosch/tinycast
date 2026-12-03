@@ -797,10 +797,9 @@ struct RootPaletteView: View {
             if vm.mode != .launcher {
                 HeaderBackButton(help: backHelp, action: goBack)
             } else {
-                Image(systemName: vm.mode.systemImage)
-                    .font(metrics.typography.headerIcon)
-                    .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(.secondary)
+                // aldo fork: no magnifying glass in the search bar; keep the
+                // slot and the drag handle (the icon doubled as one).
+                Color.clear
                     .frame(width: metrics.size.headerIconSlot)
                     .windowDraggable(settings.paletteDraggable, onBegan: beginDrag, onEnded: endDrag)
             }
