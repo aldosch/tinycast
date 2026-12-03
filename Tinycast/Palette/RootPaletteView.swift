@@ -326,9 +326,9 @@ struct RootPaletteView: View {
         let count = screen.rows.count
         let sel = selection(count: count)
         // An extension's Form has no rows to count, but ↵ still acts.
-        let showActionGroup =
-            (count > 0 || screen.actsWithoutRows)
-            && screen.hasPrimaryAction(at: sel)
+        // aldo fork: hide the footer action pill ("Run System Action ⏎ / Actions ⌘K");
+        // ⌘K and return still work, the pill is just not drawn.
+        let showActionGroup = false
 
         // One header position, so focus survives the swap. See docs/features/palette.md.
         return keyHandlers(
